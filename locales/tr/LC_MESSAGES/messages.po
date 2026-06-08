@@ -1,0 +1,226 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: tr\n"
+
+msgid "Personal Finance Manager"
+msgstr "Kişisel Finans Yöneticisi"
+
+msgid "Language"
+msgstr "Dil"
+
+msgid "Username"
+msgstr "Kullanıcı Adı"
+
+msgid "Password"
+msgstr "Şifre"
+
+msgid "Login"
+msgstr "Giriş Yap"
+
+msgid "Register"
+msgstr "Kayıt Ol"
+
+msgid "Confirm Password"
+msgstr "Şifreyi Onayla"
+
+msgid "Cancel"
+msgstr "İptal"
+
+msgid "Dashboard"
+msgstr "Kontrol Paneli"
+
+msgid "Total Income"
+msgstr "Toplam Gelir"
+
+msgid "Total Expense"
+msgstr "Toplam Gider"
+
+msgid "Balance"
+msgstr "Bakiye"
+
+msgid "Add Income"
+msgstr "Gelir Ekle"
+
+msgid "Add Expense"
+msgstr "Gider Ekle"
+
+msgid "Categories"
+msgstr "Kategoriler"
+
+msgid "Logout"
+msgstr "Çıkış Yap"
+
+msgid "Amount"
+msgstr "Tutar"
+
+msgid "Category"
+msgstr "Kategori"
+
+msgid "Date"
+msgstr "Tarih"
+
+msgid "Description"
+msgstr "Açıklama"
+
+msgid "Save"
+msgstr "Kaydet"
+
+msgid "Error"
+msgstr "Hata"
+
+msgid "Success"
+msgstr "Başarılı"
+
+msgid "Validation Error"
+msgstr "Doğrulama Hatası"
+
+msgid "New Category"
+msgstr "Yeni Kategori"
+
+msgid "Existing Categories"
+msgstr "Mevcut Kategoriler"
+
+msgid "Delete"
+msgstr "Sil"
+
+msgid "Delete Category"
+msgstr "Kategoriyi Sil"
+
+msgid "Confirm Delete"
+msgstr "Silmeyi Onayla"
+
+msgid "Are you sure you want to delete?"
+msgstr "Silmek istediğinize emin misiniz?"
+
+msgid "Yes"
+msgstr "Evet"
+
+msgid "No"
+msgstr "Hayır"
+
+msgid "Registered Users"
+msgstr "Kayıtlı Kullanıcılar"
+
+msgid "Delete User"
+msgstr "Kullanıcıyı Sil"
+
+msgid "Reports"
+msgstr "Raporlar"
+
+msgid "Expenses by Category"
+msgstr "Kategori Bazında Giderler"
+
+msgid "Income"
+msgstr "Gelir"
+
+msgid "Expense"
+msgstr "Gider"
+
+msgid "Monthly Income and Expense"
+msgstr "Aylık Gelir ve Gider"
+
+msgid "Back"
+msgstr "Geri"
+
+msgid "No report data available."
+msgstr "Rapor verisi bulunamadı."
+
+msgid "File"
+msgstr "Dosya"
+
+msgid "Transaction"
+msgstr "İşlem"
+
+msgid "Users"
+msgstr "Kullanıcılar"
+
+msgid "About"
+msgstr "Hakkında"
+
+msgid "Exit"
+msgstr "Çıkış"
+
+msgid "Manage Categories"
+msgstr "Kategorileri Yönet"
+
+msgid "Summary"
+msgstr "Özet"
+
+msgid "Personal Finance Manager"
+msgstr "Kişisel Finans Yöneticisi"
+
+msgid "Type"
+msgstr "Tür"
+
+msgid "Ready to Login"
+msgstr "Giriş Yapmaya Hazır"
+
+msgid "Please enter username and password"
+msgstr "Lütfen kullanıcı adı ve şifre girin"
+
+msgid "Right-click on a user to delete."
+msgstr "Silmek için bir kullanıcının üzerine sağ tıklayın."
+
+msgid "Salary"
+msgstr "Maaş"
+
+msgid "Scholarship"
+msgstr "Burs"
+
+msgid "Freelance"
+msgstr "Serbest Çalışma"
+
+msgid "Investment"
+msgstr "Yatırım"
+
+msgid "Food"
+msgstr "Yemek"
+
+msgid "Transportation"
+msgstr "Ulaşım"
+
+msgid "Shopping"
+msgstr "Alışveriş"
+
+msgid "Entertainment"
+msgstr "Eğlence"
+
+msgid "Bills"
+msgstr "Faturalar"
+
+msgid "Healthcare"
+msgstr "Sağlık"
+
+msgid "Education"
+msgstr "Eğitim"
+
+msgid "Travel"
+msgstr "Seyahat"
+
+msgid "income"
+msgstr "gelir"
+
+msgid "expense"
+msgstr "gider"
+
+msgid "Login successful."
+msgstr "Giriş başarılı."
+
+msgid "Registration successful."
+msgstr "Kayıt başarılı."
+
+msgid "Income saved."
+msgstr "Gelir kaydedildi."
+
+msgid "Expense saved."
+msgstr "Gider kaydedildi."
+
+msgid "Category saved."
+msgstr "Kategori kaydedildi."
+
+msgid "Category deleted."
+msgstr "Kategori silindi."
+
+msgid "User deleted."
+msgstr "Kullanıcı silindi."

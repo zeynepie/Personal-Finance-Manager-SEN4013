@@ -1,0 +1,226 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: de\n"
+
+msgid "Personal Finance Manager"
+msgstr "Persönlicher Finanzmanager"
+
+msgid "Language"
+msgstr "Sprache"
+
+msgid "Username"
+msgstr "Benutzername"
+
+msgid "Password"
+msgstr "Passwort"
+
+msgid "Login"
+msgstr "Anmelden"
+
+msgid "Register"
+msgstr "Registrieren"
+
+msgid "Confirm Password"
+msgstr "Passwort bestätigen"
+
+msgid "Cancel"
+msgstr "Abbrechen"
+
+msgid "Dashboard"
+msgstr "Dashboard"
+
+msgid "Total Income"
+msgstr "Gesamteinnahmen"
+
+msgid "Total Expense"
+msgstr "Gesamtausgaben"
+
+msgid "Balance"
+msgstr "Kontostand"
+
+msgid "Add Income"
+msgstr "Einnahme hinzufügen"
+
+msgid "Add Expense"
+msgstr "Ausgabe hinzufügen"
+
+msgid "Categories"
+msgstr "Kategorien"
+
+msgid "Logout"
+msgstr "Abmelden"
+
+msgid "Amount"
+msgstr "Betrag"
+
+msgid "Category"
+msgstr "Kategorie"
+
+msgid "Date"
+msgstr "Datum"
+
+msgid "Description"
+msgstr "Beschreibung"
+
+msgid "Save"
+msgstr "Speichern"
+
+msgid "Error"
+msgstr "Fehler"
+
+msgid "Success"
+msgstr "Erfolg"
+
+msgid "Validation Error"
+msgstr "Validierungsfehler"
+
+msgid "New Category"
+msgstr "Neue Kategorie"
+
+msgid "Existing Categories"
+msgstr "Vorhandene Kategorien"
+
+msgid "Delete"
+msgstr "Löschen"
+
+msgid "Delete Category"
+msgstr "Kategorie löschen"
+
+msgid "Confirm Delete"
+msgstr "Löschen bestätigen"
+
+msgid "Are you sure you want to delete?"
+msgstr "Möchten Sie wirklich löschen?"
+
+msgid "Yes"
+msgstr "Ja"
+
+msgid "No"
+msgstr "Nein"
+
+msgid "Registered Users"
+msgstr "Registrierte Benutzer"
+
+msgid "Delete User"
+msgstr "Benutzer löschen"
+
+msgid "Reports"
+msgstr "Berichte"
+
+msgid "Expenses by Category"
+msgstr "Ausgaben nach Kategorie"
+
+msgid "Income"
+msgstr "Einnahmen"
+
+msgid "Expense"
+msgstr "Ausgaben"
+
+msgid "Monthly Income and Expense"
+msgstr "Monatliche Einnahmen und Ausgaben"
+
+msgid "Back"
+msgstr "Zurück"
+
+msgid "No report data available."
+msgstr "Keine Berichtsdaten verfügbar."
+
+msgid "File"
+msgstr "Datei"
+
+msgid "Transaction"
+msgstr "Transaktion"
+
+msgid "Users"
+msgstr "Benutzer"
+
+msgid "About"
+msgstr "Über"
+
+msgid "Exit"
+msgstr "Beenden"
+
+msgid "Manage Categories"
+msgstr "Kategorien verwalten"
+
+msgid "Summary"
+msgstr "Zusammenfassung"
+
+msgid "Personal Finance Manager"
+msgstr "Persönlicher Finanzmanager"
+
+msgid "Type"
+msgstr "Typ"
+
+msgid "Ready to Login"
+msgstr "Bereit zum Anmelden"
+
+msgid "Please enter username and password"
+msgstr "Bitte Benutzername und Passwort eingeben"
+
+msgid "Right-click on a user to delete."
+msgstr "Zum Löschen mit der rechten Maustaste auf einen Benutzer klicken."
+
+msgid "Salary"
+msgstr "Gehalt"
+
+msgid "Scholarship"
+msgstr "Stipendium"
+
+msgid "Freelance"
+msgstr "Freiberuflich"
+
+msgid "Investment"
+msgstr "Investition"
+
+msgid "Food"
+msgstr "Essen"
+
+msgid "Transportation"
+msgstr "Transport"
+
+msgid "Shopping"
+msgstr "Einkaufen"
+
+msgid "Entertainment"
+msgstr "Unterhaltung"
+
+msgid "Bills"
+msgstr "Rechnungen"
+
+msgid "Healthcare"
+msgstr "Gesundheit"
+
+msgid "Education"
+msgstr "Bildung"
+
+msgid "Travel"
+msgstr "Reisen"
+
+msgid "income"
+msgstr "einnahme"
+
+msgid "expense"
+msgstr "ausgabe"
+
+msgid "Login successful."
+msgstr "Anmeldung erfolgreich."
+
+msgid "Registration successful."
+msgstr "Registrierung erfolgreich."
+
+msgid "Income saved."
+msgstr "Einnahme gespeichert."
+
+msgid "Expense saved."
+msgstr "Ausgabe gespeichert."
+
+msgid "Category saved."
+msgstr "Kategorie gespeichert."
+
+msgid "Category deleted."
+msgstr "Kategorie gelöscht."
+
+msgid "User deleted."
+msgstr "Benutzer gelöscht."
