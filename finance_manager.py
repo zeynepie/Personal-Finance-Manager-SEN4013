@@ -134,22 +134,15 @@ class FinanceDatabase:
 
         # This method creates all required tables if they do not exist.
         with self.get_connection() as conn:
-            cur = conn.cursor()
+            cur = conn.cursor() # run SQL queries
 
             # Users table stores application users.
             cur.execute("""
                         CREATE TABLE IF NOT EXISTS Users
                         (
-                            uid
-                            INTEGER
-                            PRIMARY
-                            KEY
-                            AUTOINCREMENT,
-                            username
-                            TEXT
-                            UNIQUE,
-                            password
-                            TEXT
+                            uid INTEGER PRIMARY KEY AUTOINCREMENT,
+                            username TEXT UNIQUE,
+                            password TEXT
                         );
                         """)
 
@@ -158,25 +151,11 @@ class FinanceDatabase:
             cur.execute("""
                         CREATE TABLE IF NOT EXISTS Categories
                         (
-                            cid
-                            INTEGER
-                            PRIMARY
-                            KEY
-                            AUTOINCREMENT,
-                            uid
-                            INTEGER,
-                            name
-                            TEXT,
-                            type
-                            TEXT,
-                            FOREIGN
-                            KEY
-                        (
-                            uid
-                        ) REFERENCES Users
-                        (
-                            uid
-                        )
+                            cid INTEGER PRIMARY KEY AUTOINCREMENT,
+                            uid INTEGER,
+                            name TEXT,
+                            type TEXT,
+                            FOREIGN KEY (uid) REFERENCES Users(uid)
                             );
                         """)
             # Income table stores income records.
@@ -184,36 +163,14 @@ class FinanceDatabase:
             cur.execute("""
                         CREATE TABLE IF NOT EXISTS Income
                         (
-                            iid
-                            INTEGER
-                            PRIMARY
-                            KEY
-                            AUTOINCREMENT,
-                            uid
-                            INTEGER,
-                            cid
-                            INTEGER,
-                            amount
-                            REAL,
-                            date
-                            TEXT,
-                            description
-                            TEXT,
-                            FOREIGN
-                            KEY
-                        (
-                            uid
-                        ) REFERENCES Users
-                        (
-                            uid
-                        ),
-                            FOREIGN KEY
-                        (
-                            cid
-                        ) REFERENCES Categories
-                        (
-                            cid
-                        )
+                            iid INTEGER PRIMARY KEY AUTOINCREMENT,
+                            uid INTEGER,
+                            cid INTEGER,
+                            amount REAL,
+                            date TEXT,
+                            description TEXT,
+                            FOREIGN KEY (uid) REFERENCES Users(uid),
+                            FOREIGN KEY (cid) REFERENCES Categories(cid)
                             );
                         """)
             # Expenses table stores expense records.
@@ -221,36 +178,14 @@ class FinanceDatabase:
             cur.execute("""
                         CREATE TABLE IF NOT EXISTS Expenses
                         (
-                            eid
-                            INTEGER
-                            PRIMARY
-                            KEY
-                            AUTOINCREMENT,
-                            uid
-                            INTEGER,
-                            cid
-                            INTEGER,
-                            amount
-                            REAL,
-                            date
-                            TEXT,
-                            description
-                            TEXT,
-                            FOREIGN
-                            KEY
-                        (
-                            uid
-                        ) REFERENCES Users
-                        (
-                            uid
-                        ),
-                            FOREIGN KEY
-                        (
-                            cid
-                        ) REFERENCES Categories
-                        (
-                            cid
-                        )
+                            eid INTEGER PRIMARY KEY AUTOINCREMENT,
+                            uid INTEGER,
+                            cid INTEGER,
+                            amount REAL,
+                            date TEXT,
+                            description TEXT,
+                            FOREIGN KEY (uid) REFERENCES Users(uid),
+                            FOREIGN KEY (cid) REFERENCES Categories(cid)
                             );
                         """)
 
@@ -527,7 +462,7 @@ class FinanceDatabase:
     def get_all_users(self):
         with self.get_connection() as conn:
             cur = conn.cursor()
-            cur.execute("SELECT uid, username FROM Users")
+            cur.execute("SELECT uid, username FROM Users ORDER BY username ASC")
             return cur.fetchall()
 
     def delete_user(self, uid):

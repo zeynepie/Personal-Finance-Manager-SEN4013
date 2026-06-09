@@ -1,7 +1,9 @@
-import gettext
-import locale
-import json
-import os
+import gettext # multilingual support module
+import locale # locale settings (tarih / para)
+import json # settings.json dosyasini okumak ve yazmak
+import os # check if the file exists or not
+
+# uses message.mo file
 
 
 # Global variable for the translation function.
@@ -11,16 +13,12 @@ _ = gettext.gettext
 # Class responsible for language management.
 class LanguageManager:
 
-    CONFIG_FILE = "settings.json"
+    CONFIG_FILE = "settings.json" # selected language
 
-    def __init__(self):
+    def __init__(self): #constructor
 
         # Display names and language codes for Combobox.
-        self.lang_options = {
-            "English": "en",
-            "Türkçe": "tr",
-            "Deutsch": "de"
-        }
+        self.lang_options = {"English": "en" , "Türkçe": "tr" , "Deutsch": "de"}
 
         # Load saved language from settings.json.
         self.current_lang = self.load_config()
@@ -34,7 +32,7 @@ class LanguageManager:
         if os.path.exists(self.CONFIG_FILE):
             try:
                 with open(self.CONFIG_FILE, "r", encoding="utf-8") as f:
-                    config = json.load(f)
+                    config = json.load(f) # json to python dictionay
                     return config.get("language", "en")
 
             except (json.JSONDecodeError, IOError):
@@ -64,11 +62,11 @@ class LanguageManager:
 
         try:
             translator = gettext.translation(
-                domain="messages",
-                localedir="locales",
-                languages=[lang_code]
+                domain="messages", # search messages.mo
+                localedir="locales", # locales folder -- main folder of translation
+                languages=[lang_code] # which language to upload
             )
-            _ = translator.gettext
+            _ = translator.gettext # update the function
 
         except FileNotFoundError:
 
@@ -94,9 +92,9 @@ class LanguageManager:
     def change_language(self, lang_code):
 
         # Change current language and save it to settings.json.
-        self.current_lang = lang_code
-        self.load_language(self.current_lang)
-        self.save_config(self.current_lang)
+        self.current_lang = lang_code # change active language
+        self.load_language(self.current_lang) # load new language
+        self.save_config(self.current_lang) # save new language
 
     def get_text(self, text):
 

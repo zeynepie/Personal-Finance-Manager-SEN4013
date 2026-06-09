@@ -1,7 +1,7 @@
 import tkinter as tk
 from tkinter import ttk, messagebox
-import matplotlib.pyplot as plt
-from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
+import matplotlib.pyplot as plt # pie chart & bar chart
+from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg # grapf in tkinter
 
 from finance_manager import FinanceDatabase, UserValidator, TransactionValidator, CategoryValidator ,ValidationError
 from language_manager import LanguageManager # language options
@@ -45,7 +45,7 @@ class FinanceApp: # core class
         about_window = tk.Toplevel(self.root)
         about_window.title("About")
         about_window.geometry("350x220")
-        ttk.Label(about_window,text="Personel Finance Manager", font=("Arial",16,"bold")).pack(pady=15)
+        ttk.Label(about_window,text="Personal Finance Manager", font=("Arial",16,"bold")).pack(pady=15)
         ttk.Label(about_window,text="SEN4017 GUI Programming with Python Project").pack(pady=5)
         ttk.Label(about_window,text="Developed by:\nZeynep İrem Eker & Eylül Evci").pack(pady=15)
         ttk.Button(about_window,text="Close",command = about_window.destroy).pack(pady=10)
@@ -175,10 +175,7 @@ class FinanceApp: # core class
                     return
 
                 self.current_user = user
-
-
-                messagebox.showinfo(self.text("Success"),
-                                    self.text("Login successful."))
+                messagebox.showinfo(self.text("Success"), self.text("Login successful."))
                 self.show_dashboard_window()
 
             except ValidationError as e:
@@ -268,10 +265,41 @@ class FinanceApp: # core class
         button_frame = ttk.Frame(self.root)
         button_frame.pack(pady=30)
 
-        ttk.Button(button_frame,text=self.text("Add Income"),command=self.show_add_income_window).grid(row=0, column=0, padx=10, pady=10)
-        ttk.Button(button_frame,text=self.text("Add Expense"),command=self.show_add_expense_window).grid(row=0, column=1, padx=10, pady=10)
-        ttk.Button(button_frame,text=self.text("Categories"),command=self.show_category_window).grid(row=1, column=0, padx=10, pady=10)
-        ttk.Button(button_frame,text=self.text("Logout"),command=self.show_login_window).grid(row=1, column=1, padx=10, pady=10)
+        ttk.Button(button_frame, text=self.text("Add Income"), command=self.show_add_income_window).grid(row=0, column=0,padx=10,pady=10)
+        ttk.Button(button_frame, text=self.text("Add Expense"), command=self.show_add_expense_window).grid(row=0, column=1, padx=10,pady=10)
+        ttk.Button(button_frame, text=self.text("Categories"), command=self.show_category_window).grid(row=1, column=0,padx=10, pady=10)
+        ttk.Button(button_frame, text=self.text("Logout"), command=self.show_login_window).grid(row=1, column=1, padx=10, pady=10)
+
+        records_frame = ttk.LabelFrame(self.root, text=self.text("Recent Transactions"))
+        records_frame.pack(pady=10, padx=30, fill="x")
+
+        income_records = self.db.get_income(uid)
+        expense_records = self.db.get_expenses(uid)
+
+        ttk.Label(records_frame, text=self.text("Income Records"), font=("Arial", 12, "bold")).pack(pady=5)
+
+        if income_records:
+            for income in income_records[-5:]:
+                iid, category, amount, date, description = income
+                ttk.Label(
+                    records_frame,
+                    text=f"{self.text(category)} | {amount:.2f} | {date} | {description}"
+                ).pack(pady=2)
+        else:
+            ttk.Label(records_frame, text=self.text("No income records.")).pack(pady=2)
+
+        ttk.Label(records_frame, text=self.text("Expense Records"), font=("Arial", 12, "bold")).pack(pady=5)
+
+        if expense_records:
+            for expense in expense_records [-5:]:
+                eid, category, amount, date, description = expense
+                ttk.Label(
+                    records_frame,
+                    text=f"{self.text(category)} | {amount:.2f} | {date} | {description}"
+                ).pack(pady=2)
+        else:
+            ttk.Label(records_frame, text=self.text("No expense records.")).pack(pady=2)
+
 
 
     def show_add_income_window(self):
@@ -424,9 +452,7 @@ class FinanceApp: # core class
                 name = category[2]
                 category_type = category[3]
 
-                category_listbox.insert(
-                    tk.END,
-                    f"{cid} - {self.text(name)} ({self.text(category_type)})" )
+                category_listbox.insert(tk.END,f"{self.text(name)} ({self.text(category_type)})" )
 
         def add_category():
             try:
@@ -529,7 +555,7 @@ class FinanceApp: # core class
             for user in users_data:
                 uid = user[0]
                 username = user[1]
-                users_listbox.insert(tk.END, f"{uid} - {username}")
+                users_listbox.insert(tk.END, username)
 
         def delete_selected_user():
             selected_index = users_listbox.curselection()

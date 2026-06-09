@@ -224,3 +224,12 @@ msgstr "Kategorie gelöscht."
 
 msgid "User deleted."
 msgstr "Benutzer gelöscht."
+
+msgid "Recent Transactions"
+msgstr "Letzte Transaktionen"
+
+msgid "Income Records"
+msgstr "Einnahmeneinträge"
+
+msgid "Expense Records"
+msgstr "Ausgabeneinträge"

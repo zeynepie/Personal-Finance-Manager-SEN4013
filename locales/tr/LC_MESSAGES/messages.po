@@ -224,3 +224,12 @@ msgstr "Kategori silindi."
 
 msgid "User deleted."
 msgstr "Kullanıcı silindi."
+
+msgid "Recent Transactions"
+msgstr "Son İşlemler"
+
+msgid "Income Records"
+msgstr "Gelir Kayıtları"
+
+msgid "Expense Records"
+msgstr "Gider Kayıtları"
