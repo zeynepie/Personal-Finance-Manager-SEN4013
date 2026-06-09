@@ -2,6 +2,7 @@ import tkinter as tk
 from tkinter import ttk, messagebox
 import matplotlib.pyplot as plt # pie chart & bar chart
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg # grapf in tkinter
+import tkinter.font as tkfont
 
 from finance_manager import FinanceDatabase, UserValidator, TransactionValidator, CategoryValidator ,ValidationError
 from language_manager import LanguageManager # language options
@@ -19,16 +20,26 @@ class FinanceApp: # core class
         self.current_lang = self.lang.current_lang
 
         self.root.title(self.text("Personal Finance Manager"))
-        self.root.geometry("900x900")
-        
+        self.root.geometry("1100x900")
+        self.default_font_size = 12
+        self.current_font_size = self.default_font_size
+        self.apply_zoom()
         if tb:
-            self.style = tb.Style("flatly")
+            self.style = tb.Style(theme="darkly")
+        else:
+            self.style = ttk.Style()
+
+      #  if tb:
+      #     self.style = tb.Style("flatly")
 
         self.db = FinanceDatabase() # for database usage -- object created
         self.db.create_tables()
 
         self.current_user = None # no user at first
         self.create_menu()
+        self.root.bind("<Command-equal>", self.zoom_in_handler)
+        self.root.bind("<Command-minus>", self.zoom_out_handler)
+        self.root.bind("<Command-0>", self.reset_zoom_handler)
 
         self.show_login_window() # login window appears first when the program runs
 
@@ -45,10 +56,10 @@ class FinanceApp: # core class
         about_window = tk.Toplevel(self.root)
         about_window.title("About")
         about_window.geometry("350x220")
-        ttk.Label(about_window,text="Personal Finance Manager", font=("Arial",16,"bold")).pack(pady=15)
-        ttk.Label(about_window,text="SEN4017 GUI Programming with Python Project").pack(pady=5)
-        ttk.Label(about_window,text="Developed by:\nZeynep İrem Eker & Eylül Evci").pack(pady=15)
-        ttk.Button(about_window,text="Close",command = about_window.destroy).pack(pady=10)
+        ttk.Label(about_window,text=self.text("Personal Finance Manager"), font=("Arial",16,"bold")).pack(pady=15)
+        ttk.Label(about_window,text=self.text("SEN4017 GUI Programming with Python Project")).pack(pady=5)
+        ttk.Label(about_window,text=self.text("Developed by: Zeynep İrem Eker & Eylül Evci")).pack(pady=15)
+        ttk.Button(about_window,text=self.text("Close"),command = about_window.destroy).pack(pady=10)
 
     def require_login(self, target_function):
         if self.current_user is None:
@@ -62,10 +73,21 @@ class FinanceApp: # core class
 
         menu_bar = tk.Menu(self.root)
 
+
         file_menu = tk.Menu(menu_bar, tearoff=False)
         file_menu.add_command(label=self.text("About"), command=self.show_about)
         file_menu.add_separator()
+        file_menu.add_command(label=self.text("Zoom In"), command=self.zoom_in, accelerator="Cmd+=")
+        file_menu.add_command(label=self.text("Zoom Out"), command=self.zoom_out, accelerator="Cmd+-")
+        file_menu.add_command(label=self.text("Reset Zoom"), command=self.reset_zoom, accelerator="Cmd+0")
+        file_menu.add_separator()
         file_menu.add_command(label=self.text("Exit"), command=self.root.quit)
+
+        theme_menu = tk.Menu(menu_bar, tearoff=0)
+        theme_menu.add_command(label=self.text("Light Theme"), command=self.flatly_handler)
+        theme_menu.add_command(label=self.text("Dark Theme"), command=self.darkly_handler)
+        theme_menu.add_command(label=self.text("Green Theme"), command=self.minty_handler)
+        theme_menu.add_command(label=self.text("Blue Theme"), command=self.cosmo_handler)
 
         transaction_menu = tk.Menu(menu_bar, tearoff=False)
         transaction_menu.add_command(label=self.text("Add Income"), command=lambda: self.require_login(self.show_add_income_window))
@@ -74,8 +96,8 @@ class FinanceApp: # core class
         category_menu = tk.Menu(menu_bar, tearoff=False)
         category_menu.add_command(label=self.text("Manage Categories"), command=lambda: self.require_login(self.show_category_window))
 
-        users_menu = tk.Menu(menu_bar, tearoff=False)
-        users_menu.add_command(label=self.text("Registered Users"), command=lambda: self.require_login(self.show_users_window))
+        # users_menu = tk.Menu(menu_bar, tearoff=False)
+        # users_menu.add_command(label=self.text("Registered Users"), command=lambda: self.require_login(self.show_users_window))
 
         language_menu = tk.Menu(menu_bar, tearoff=False)
         language_menu.add_command(label="English", command=lambda: self.set_language("en"))
@@ -86,11 +108,12 @@ class FinanceApp: # core class
         reports_menu.add_command(label=self.text("Reports"), command=lambda: self.require_login(self.show_reports_window))
 
         menu_bar.add_cascade(label=self.text("File"), menu=file_menu)
+        menu_bar.add_cascade(label=self.text("Theme"), menu=theme_menu)
         menu_bar.add_cascade(label=self.text("Transaction"), menu=transaction_menu)
         menu_bar.add_cascade(label=self.text("Categories"), menu=category_menu)
         menu_bar.add_cascade(label=self.text("Language"), menu=language_menu)
         menu_bar.add_cascade(label=self.text("Reports"), menu=reports_menu)
-        menu_bar.add_cascade(label=self.text("Users"), menu=users_menu)
+        # menu_bar.add_cascade(label=self.text("Users"), menu=users_menu)
 
         self.root.config(menu=menu_bar)
 
@@ -106,6 +129,65 @@ class FinanceApp: # core class
 
     def text(self, text):
         return self.lang.get_text(text)
+
+    def apply_zoom(self):
+        default_font = tkfont.nametofont("TkDefaultFont")
+        default_font.configure(size=self.current_font_size)
+
+        text_font = tkfont.nametofont("TkTextFont")
+        text_font.configure(size=self.current_font_size)
+
+        menu_font = tkfont.nametofont("TkMenuFont")
+        menu_font.configure(size=self.current_font_size)
+
+    def change_theme(self,theme_name):
+
+        if not tb:
+            return
+        try:
+            self.style.theme_use(theme_name)
+
+        except tk.TclError:
+            pass
+
+        if self.current_user:
+            self.show_dashboard_window()
+        else:
+            self.show_login_window()
+
+
+    def flatly_handler(self):
+        self.change_theme("flatly")
+
+    def darkly_handler(self):
+        self.change_theme("darkly")
+
+    def minty_handler(self):
+        self.change_theme("minty")
+
+    def cosmo_handler(self):
+        self.change_theme("cosmo")
+
+    def zoom_in(self):
+        self.current_font_size +=1
+        self.apply_zoom()
+    def zoom_out(self):
+        if self.current_font_size > 8:
+            self.current_font_size -= 1
+            self.apply_zoom()
+
+    def reset_zoom(self):
+        self.current_font_size = self.default_font_size
+        self.apply_zoom()
+
+    def zoom_in_handler(self, event):
+        self.zoom_in()
+
+    def zoom_out_handler(self, event):
+        self.zoom_out()
+
+    def reset_zoom_handler(self, event):
+        self.reset_zoom()
 
 
     def show_login_window(self): # created the login window
@@ -230,6 +312,11 @@ class FinanceApp: # core class
                 self.show_login_window()
             except ValidationError as e:
                 messagebox.showerror(self.text("Validation Error"), self.text(str(e)))
+
+        def register_handler(event):
+            register()
+
+        self.root.bind("<Return>",register_handler)
 
         ttk.Button(self.root,text=self.text("Register"),command=register).pack(pady=10)
         ttk.Button(self.root,text=self.text("Cancel"),command = self.show_login_window).pack(pady=5)

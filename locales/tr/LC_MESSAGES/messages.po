@@ -233,3 +233,36 @@ msgstr "Gelir Kayıtları"
 
 msgid "Expense Records"
 msgstr "Gider Kayıtları"
+
+msgid "Zoom In"
+msgstr "Yakınlaştır"
+
+msgid "Zoom Out"
+msgstr "Uzaklaştır"
+
+msgid "Reset Zoom"
+msgstr "Yakınlaştırmayı Sıfırla"
+
+msgid "SEN4017 GUI Programming with Python Project"
+msgstr "SEN4017 Python ile GUI Programlama Projesi"
+
+msgid "Developed by: Zeynep İrem Eker & Eylül Evci"
+msgstr "Geliştiren: Zeynep İrem Eker & Eylül Evci"
+
+msgid "Close"
+msgstr "Kapat"
+
+msgid "Theme"
+msgstr "Tema"
+
+msgid "Light Theme"
+msgstr "Açık Tema"
+
+msgid "Darl Theme"
+msgstr "Koyu Tema"
+
+msgid "Minty Theme"
+msgstr "Yeşil Tema"
+
+msgid "Blue Theme"
+msgstr "Mavi Tema"

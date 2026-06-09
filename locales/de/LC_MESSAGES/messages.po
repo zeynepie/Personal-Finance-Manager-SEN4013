@@ -233,3 +233,37 @@ msgstr "Einnahmeneinträge"
 
 msgid "Expense Records"
 msgstr "Ausgabeneinträge"
+
+msgid "Zoom In"
+msgstr "Vergrößern"
+
+msgid "Zoom Out"
+msgstr "Verkleinern"
+
+msgid "Reset Zoom"
+msgstr "Zoom zurücksetzen"
+
+
+msgid "SEN4017 GUI Programming with Python Project"
+msgstr "SEN4017 GUI Programmierung mit Python-Projekt"
+
+msgid "Developed by: Zeynep İrem Eker & Eylül Evci"
+msgstr "Entwickelt von: Zeynep İrem Eker & Eylül Evci"
+
+msgid "Close"
+msgstr "Schließen"
+
+msgid "Theme"
+msgstr "Thema"
+
+msgid "Light Theme"
+msgstr "Helles Thema"
+
+msgid "Darl Theme"
+msgstr "Dunkles Thema"
+
+msgid "Minty Theme"
+msgstr "Grünes Thema"
+
+msgid "Blue Theme"
+msgstr "Blaues Thema"
