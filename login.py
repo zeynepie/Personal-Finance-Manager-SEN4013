@@ -21,6 +21,7 @@ class FinanceApp: # core class
 
         self.root.title(self.text("Personal Finance Manager"))
         self.root.geometry("1100x900")
+        self.current_screen = "login"
         self.default_font_size = 12
         self.current_font_size = self.default_font_size
         self.apply_zoom()
@@ -47,10 +48,23 @@ class FinanceApp: # core class
         self.lang.change_language(lang_code)
         self.current_lang = self.lang.current_lang
 
-        if self.current_user:
+        if self.current_screen == "login":
+            self.show_login_window()
+        elif self.current_screen == "register":
+            self.show_register_window()
+        elif self.current_screen == "dashboard":
             self.show_dashboard_window()
+        elif self.current_screen == "add_income":
+            self.show_add_income_window()
+        elif self.current_screen == "add_expense":
+            self.show_add_expense_window()
+        elif self.current_screen == "categories":
+            self.show_category_window()
+        elif self.current_screen == "reports":
+            self.show_reports_window()
         else:
             self.show_login_window()
+
 
     def show_about(self):
         about_window = tk.Toplevel(self.root)
@@ -150,10 +164,22 @@ class FinanceApp: # core class
         except tk.TclError:
             pass
 
-        if self.current_user:
+        if self.current_screen == "register":
+            self.show_register_window()
+        elif self.current_screen == "dashboard":
             self.show_dashboard_window()
-        else:
+        elif self.current_screen == "login":
             self.show_login_window()
+        elif self.current_screen == ("add_income"):
+            self.show_add_income_window()
+        elif self.current_screen == ("add_expense"):
+            self.show_add_expense_window()
+        elif self.current_screen == ("categories"):
+            self.show_category_window()
+        elif self.current_screen == ("reports"):
+            self.show_reports_window()
+        else:
+            self.show_dashboard_window()
 
 
     def flatly_handler(self):
@@ -190,8 +216,10 @@ class FinanceApp: # core class
         self.reset_zoom()
 
 
-    def show_login_window(self): # created the login window
+    def show_login_window(self):
+        # created the login window
         # parent = self.root
+        self.current_screen="login"
         self.clear_window()
         title_label = ttk.Label(self.root,text=self.text("Personal Finance Manager"),font=("Arial", 20, "bold"))
         title_label.pack(pady=25)
@@ -270,6 +298,7 @@ class FinanceApp: # core class
 
 
     def show_register_window(self):
+        self.current_screen = "register"
         self.clear_window()
         title_label = ttk.Label(self.root,text=self.text("Register"),font=("Arial", 20, "bold"))
         title_label.pack(pady=25)
@@ -323,6 +352,7 @@ class FinanceApp: # core class
 
 
     def show_dashboard_window(self):
+        self.current_screen = "dashboard"
         self.clear_window()
         uid = self.current_user[0]
         username = self.current_user[1]
@@ -390,6 +420,7 @@ class FinanceApp: # core class
 
 
     def show_add_income_window(self):
+        self.current_screen = "add_income"
         self.clear_window()
         uid = self.current_user[0]
 
@@ -441,6 +472,7 @@ class FinanceApp: # core class
         ttk.Button(self.root,text=self.text("Cancel"),command = self.show_dashboard_window).pack(pady=5)
 
     def show_add_expense_window(self):
+        self.current_screen = "add_expense"
         self.clear_window()
 
         uid = self.current_user[0]
@@ -494,6 +526,7 @@ class FinanceApp: # core class
         ttk.Button(self.root,text=self.text("Cancel"),command = self.show_dashboard_window).pack(pady=5)
 
     def show_category_window(self):
+        self.current_screen = "categories"
         self.clear_window()
 
         uid = self.current_user[0]
@@ -725,6 +758,7 @@ class FinanceApp: # core class
 
     def show_reports_window(self):
 
+        self.current_screen = "reports"
         self.clear_window()
 
         uid = self.current_user[0]
