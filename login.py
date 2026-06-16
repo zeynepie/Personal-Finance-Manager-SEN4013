@@ -1004,6 +1004,7 @@ class FinanceApp: # core class
         ttk.Button(self.root, text=self.text("Back"), command=self.show_dashboard_window).pack(pady=10)
 
 
+
 if __name__ == "__main__":
     root = tk.Tk()
     app = FinanceApp(root)

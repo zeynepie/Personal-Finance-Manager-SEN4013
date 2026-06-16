@@ -442,6 +442,7 @@ class FinanceDatabase:
 
 
 
+
 if __name__ == '__main__':
     db = FinanceDatabase()
     db.create_tables()
