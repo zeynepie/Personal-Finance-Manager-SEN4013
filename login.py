@@ -30,9 +30,11 @@ class FinanceApp: # core class
         self.apply_zoom()
 
         if tb:
-            self.style = tb.Style(theme="darkly") # darkly theme ile başlıyor
+            self.style = tb.Style(theme="darkly")
         else:
             self.style = ttk.Style()
+
+
 
       #  if tb:
       #     self.style = tb.Style("flatly")
@@ -60,6 +62,8 @@ class FinanceApp: # core class
         self.current_lang = self.lang.current_lang
 
         # metin direkt değişmez aynı ekran tekrar oluşturulur
+
+        # self.root.title(self.text("Personal Finance Manager"))
 
         if self.current_screen == "login":
             self.show_login_window()
@@ -303,7 +307,7 @@ class FinanceApp: # core class
 
         # içine başlık ve açılır seçim kutusu koyuyoruz
         ttk.Label(language_frame,text=self.text("Language")).grid(row=0, column=0, padx=5)
-        language_combo = ttk.Combobox(language_frame, values=["en", "tr", "de"], state="readonly", width=10)
+        language_combo = ttk.Combobox(language_frame, values=["en", "tr", "de","fr"], state="readonly", width=10)
         language_combo.set(self.current_lang) # comboboxta seçilen değer current_lang eşitlenir
         language_combo.grid(row=0, column=1, padx=5)
 
@@ -352,21 +356,30 @@ class FinanceApp: # core class
         ttk.Label(self.root, textvariable=status_var).pack(pady=5)
 
         def login():
-            try: # inputları kontrol eder contionları sağlıyor mu diye
+            try: # inputları kontrol eder conditionları sağlıyor mu diye
                 username, password = UserValidator.validate_login(
                     username_entry.get(),
                     password_entry.get()
                 )
 
-                user = self.db.get_user(username, password) # databasede kullanıcıyı arar
+                user = self.db.get_user(username, password)
 
                 if user is None: # user yoksa hata mesajı verir
-                    messagebox.showerror(self.text("Error"), self.text("Invalid username or password."))
+                    messagebox.showerror(
+                        self.text("Error"),
+                        self.text("Invalid username or password."),
+                        parent=self.root)
                     return
 
                 # user bulunursa o an aktif kullanıcı olarak saklanır ve succes mesajı alır
                 self.current_user = user
-                messagebox.showinfo(self.text("Success"), self.text("Login successful."))
+
+                messagebox.showinfo(
+                    "Success",
+                    "Login successful.",
+                    parent=self.root
+                )
+
                 self.show_dashboard_window() # dashboard ekranı açılır
 
             except ValidationError as e: # error message veriyor
@@ -418,19 +431,37 @@ class FinanceApp: # core class
                     confirm_entry.get()
                 )
 
-                if self.db.username_exists(username): # aynı username databasede var mı kontrol eder
-                    messagebox.showerror(self.text("Error"),"Username already exists.") # alınmışsa error mesaiı verir
+                if self.db.username_exists(username):
+                    messagebox.showerror(
+                        self.text("Error"),
+                        "Username already exists.",
+                        parent=self.root
+                    )
                     return
 
-                self.db.save_user(username, password) # yeni user kaydeder
+
+
+                self.db.save_user(username, password)
+
                 user = self.db.get_user(username, password)
-                uid = user[0] # yeni kullanıcının id'sini alır
-                self.db.create_default_categories(uid) # yeni kullanıcıya default kategorleri yükler
-                messagebox.showinfo(self.text("Success"),self.text("Registration successful.")) # register işlemi başarılı
-                self.show_login_window() # logine geri döner
+                uid = user[0]
+
+                self.db.create_default_categories(uid)
+
+                messagebox.showinfo(
+                    self.text("Success"),
+                    self.text("Registration successful."),
+                    parent=self.root
+                )
+
+                self.show_login_window()
 
             except ValidationError as e:
-                messagebox.showerror(self.text("Validation Error"), self.text(str(e)))
+                messagebox.showerror(
+                    self.text("Validation Error"),
+                    self.text(str(e)),
+                    parent=self.root
+                )
 
 
         def register_handler(event):
@@ -573,11 +604,15 @@ class FinanceApp: # core class
                 # self.db --> FinanaceDatabase nesnesi
                 amount, category_id, date, description = TransactionValidator.validate(amount_entry.get(), cid, date_entry.get(),description_entry.get())
                 self.db.save_income(uid,category_id,amount,date,description) # valisation geçmiş veriyi database kaydeder
-                messagebox.showinfo(self.text("Success"),self.text("Income saved.")) # başarılı kayıt olur
+                messagebox.showinfo(self.text("Success"),self.text("Income saved."), parent=self.root) # başarılı kayıt olur
                 self.show_dashboard_window() # dashboard ekranına döner
 
             except ValidationError as e:
-                messagebox.showerror(self.text("Validation Error"),str(e)) #
+                messagebox.showerror(
+                    self.text("Validation Error"),
+                    str(e),
+                    parent=self.root
+                )
 
         ttk.Button(self.root,text=self.text("Save"),command=save_income).pack(pady=10) # save income fonksionunu çalıştıran buton
         ttk.Button(self.root,text=self.text("Cancel"),command = self.show_dashboard_window).pack(pady=5) # income ekleme işlemi cancel eden ve dashboard ekranına dönen buton
@@ -638,11 +673,11 @@ class FinanceApp: # core class
 
                 amount, category_id, date, description = TransactionValidator.validate(amount_entry.get(), cid, date_entry.get(),description_entry.get())
                 self.db.save_expense(uid,category_id,amount,date,description)
-                messagebox.showinfo(self.text("Success"),self.text("Expense saved."))
+                messagebox.showinfo(self.text("Success"),self.text("Expense saved."), parent=self.root)
                 self.show_dashboard_window()
 
             except ValidationError as e:
-                messagebox.showerror(self.text("Validation Error"),str(e))
+                messagebox.showerror(self.text("Validation Error"),str(e),parent=self.root)
 
         ttk.Button(self.root,text=self.text("Save"),command=save_expense).pack(pady=10)
         ttk.Button(self.root,text=self.text("Cancel"),command = self.show_dashboard_window).pack(pady=5)
@@ -729,18 +764,18 @@ class FinanceApp: # core class
                 name, category_type = CategoryValidator.validate(category_name_entry.get(), type_combo.get())
 
                 if self.db.category_exists(uid,name,category_type): # aynı kullanıcı ayniı tyoeda aynı category daha önce var mı
-                    messagebox.showerror(self.text("Error"),"Category already exists.")
+                    messagebox.showerror(self.text("Error"),"Category already exists." ,parent=self.root)
                     return
 
                 self.db.save_category(uid,name,category_type) # yoksa kaydediyor yeniyi
-                messagebox.showinfo(self.text("Success"),self.text("Category saved.")) # success message
+                messagebox.showinfo(self.text("Success"),self.text("Category saved.") ,parent=self.root) # success message
 
                 category_name_entry.delete(0, tk.END) # entry içindeki yazıyı temizler
                 type_combo.set("") # type seçimini sıfırlar
                 load_categories() # listeyi yine databaseden çeker, guu4nceller
 
             except ValidationError as e:
-                messagebox.showerror(self.text("Validation Error"),str(e))
+                messagebox.showerror(self.text("Validation Error"),str(e),parent=self.root)
 
 
         def delete_selected_category():
@@ -750,7 +785,7 @@ class FinanceApp: # core class
             selected_index = category_listbox.curselection() # listboxta seçili olan satırın indexini alır
 
             if not selected_index: # category seçilmiş mi kontrol eder
-                messagebox.showerror(self.text("Error"),"Please select a category to delete.")
+                messagebox.showerror(self.text("Error"),"Please select a category to delete.",parent=self.root)
                 return
 
             selected_category = categories_data[selected_index[0]] # seçili indexe denk gelen category tuple alır
@@ -775,7 +810,7 @@ class FinanceApp: # core class
                     self.db.delete_category(cid)
                     # DELETE FROM Categories WHERE cid = ? ile çalışır
 
-                    messagebox.showinfo(self.text("Success"), self.text("Category deleted."))
+                    messagebox.showinfo(self.text("Success"), self.text("Category deleted."), parent=popup)
                     popup.destroy() # secondary ekran kapanır category silinir
                     load_categories() # silinmiş haliyle categpry list databaseden çekilir
 
@@ -1006,6 +1041,7 @@ class FinanceApp: # core class
 
 
 if __name__ == "__main__":
+
     root = tk.Tk()
     app = FinanceApp(root)
     root.mainloop()
