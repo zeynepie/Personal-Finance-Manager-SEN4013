@@ -1,5 +1,7 @@
 # SQLite database operations
 import sqlite3
+import math
+from contextlib import closing
 
 # Used for date validation
 from datetime import datetime
@@ -98,6 +100,10 @@ class TransactionValidator:
         except (ValueError, TypeError):
             raise ValidationError("Amount must be a valid number.")
 
+        # Amount must be a finite number.
+        if not math.isfinite(amount):
+            raise ValidationError("Amount must be a finite number.")
+
         # Amount must be greater than zero.
         if amount <= 0:
             raise ValidationError("Amount must be greater than zero.")
@@ -130,13 +136,18 @@ class FinanceDatabase:
 
     def get_connection(self):
 
-        # Create and return database connection.
-        return sqlite3.connect(self.db_name)
+        # Create database connection.
+        conn = sqlite3.connect(self.db_name)
+
+        # Enable foreign key constraint enforcement.
+        conn.execute("PRAGMA foreign_keys = ON")
+
+        return conn
 
     def create_tables(self):
 
         # This method creates all required tables if they do not exist.
-        with self.get_connection() as conn: # iş bitince bağlantı güvenle kapatır --- database bağlantısı
+        with closing(self.get_connection()) as conn, conn:# iş bitince bağlantı güvenle kapatır --- database bağlantısı
             cur = conn.cursor() # run SQL queries --- database bağlanmak yetmez
 
             # Users table stores application users.
@@ -172,7 +183,7 @@ class FinanceDatabase:
     def save_user(self, username, password):
 
         # Insert a new user into Users table.
-        with self.get_connection() as conn:
+        with closing(self.get_connection()) as conn, conn:
             cur = conn.cursor()
             cur.execute("INSERT INTO Users(username, password) VALUES (?, ?)", (username, password))
 
@@ -180,7 +191,7 @@ class FinanceDatabase:
     def get_user(self, username, password):
 
         # Check if username and password match a record.
-        with self.get_connection() as conn:
+        with closing(self.get_connection()) as conn, conn:
             cur = conn.cursor()
             cur.execute("SELECT * FROM Users WHERE username = ? AND password = ?", (username, password))
             return cur.fetchone() # bir kayıt döndürür
@@ -190,7 +201,7 @@ class FinanceDatabase:
 
         # register sirasinda çağırılır
         # Check if username already exists.
-        with self.get_connection() as conn:
+        with closing(self.get_connection()) as conn, conn:
             cur = conn.cursor()
             cur.execute("SELECT * FROM Users WHERE username = ?", (username,))
             return cur.fetchone()
@@ -200,7 +211,7 @@ class FinanceDatabase:
     def save_category(self, uid, name, category_type):
 
         # Insert a new category for the current user.
-        with self.get_connection() as conn:
+        with closing(self.get_connection()) as conn, conn:
             cur = conn.cursor()
             cur.execute("INSERT INTO Categories(uid, name, type) VALUES (?, ?, ?)", (uid, name, category_type))
 
@@ -210,7 +221,7 @@ class FinanceDatabase:
         # Get categories of a user.
         # If category_type is given, only income or expense categories are returned.
 
-        with self.get_connection() as conn:
+        with closing(self.get_connection()) as conn, conn:
             cur = conn.cursor()
 
             # category type verildiyse o type categoryleri döner
@@ -226,7 +237,7 @@ class FinanceDatabase:
     def category_exists(self, uid, name, category_type):
 
         # Check if same category already exists for this user.
-        with self.get_connection() as conn:
+        with closing(self.get_connection()) as conn, conn:
             cur = conn.cursor()
             cur.execute("SELECT * FROM Categories WHERE uid = ? AND name = ? AND type  = ?", (uid, name, category_type))
             return cur.fetchone()
@@ -235,7 +246,7 @@ class FinanceDatabase:
     def delete_category(self, cid):
 
         # Delete selected category from Categories table.
-        with self.get_connection() as conn:
+        with closing(self.get_connection()) as conn, conn:
             cur = conn.cursor()
             cur.execute("DELETE FROM Categories WHERE cid=?", (cid,))
 
@@ -243,7 +254,7 @@ class FinanceDatabase:
     def update_category(self, cid, name, category_type):
 
         # Update selected category record.
-        with self.get_connection() as conn:
+        with closing(self.get_connection()) as conn, conn:
             cur = conn.cursor()
             cur.execute("UPDATE Categories SET name = ?, type = ? WHERE cid = ?", (name, category_type, cid))
 
@@ -271,7 +282,7 @@ class FinanceDatabase:
 
         ]
 
-        with self.get_connection() as conn:
+        with closing(self.get_connection()) as conn, conn:
             cur = conn.cursor()
 
             # executemany is used because multiple default categories
@@ -285,7 +296,7 @@ class FinanceDatabase:
     def save_income(self, uid, cid, amount, date, description):
 
         # Insert a new income record.
-        with self.get_connection() as conn:
+        with closing(self.get_connection()) as conn, conn:
             cur = conn.cursor()
             cur.execute("""INSERT INTO Income(uid, cid, amount, date, description) VALUES (?, ?, ?, ?, ?) """, (uid, cid, amount, date, description))
 
@@ -293,7 +304,7 @@ class FinanceDatabase:
     def get_income(self, uid):
 
         # Get all income records of the current user.
-        with self.get_connection() as conn:
+        with closing(self.get_connection()) as conn, conn:
             cur = conn.cursor()
             cur.execute(""" SELECT i.iid, c.name, i.amount, i.date, i.description FROM Income i LEFT JOIN Categories c ON i.cid = c.cid WHERE i.uid = ? """, (uid,))
 
@@ -303,7 +314,7 @@ class FinanceDatabase:
     def delete_income(self, iid):
 
         # Delete selected income record.
-        with self.get_connection() as conn:
+        with closing(self.get_connection()) as conn, conn:
             cur = conn.cursor()
             cur.execute("DELETE FROM Income WHERE iid = ?", (iid,))
 
@@ -311,7 +322,7 @@ class FinanceDatabase:
     def update_income(self, iid, cid, amount, date, description):
 
         # Update selected income record.
-        with self.get_connection() as conn:
+        with closing(self.get_connection()) as conn, conn:
             cur = conn.cursor()
             cur.execute(""" UPDATE Income SET cid         = ?, amount      = ?, date        = ?, description = ? WHERE iid = ? """, (cid, amount, date, description, iid))
 
@@ -322,7 +333,7 @@ class FinanceDatabase:
     def save_expense(self, uid, cid, amount, date, description):
 
         # Insert a new expense record.
-        with self.get_connection() as conn:
+        with closing(self.get_connection()) as conn, conn:
             cur = conn.cursor()
             cur.execute(""" INSERT INTO Expenses(uid, cid, amount, date, description) VALUES (?, ?, ?, ?, ?) """, (uid, cid, amount, date, description))
 
@@ -330,7 +341,7 @@ class FinanceDatabase:
     def get_expenses(self, uid):
 
         # Get all expense records of the current user.
-        with self.get_connection() as conn:
+        with closing(self.get_connection()) as conn, conn:
             cur = conn.cursor()
             cur.execute(""" SELECT e.eid, c.name, e.amount, e.date, e.description FROM Expenses e LEFT JOIN Categories c ON e.cid = c.cid WHERE e.uid = ? """, (uid,))
 
@@ -340,7 +351,7 @@ class FinanceDatabase:
     def delete_expense(self, eid):
 
         # Delete selected expense record.
-        with self.get_connection() as conn:
+        with closing(self.get_connection()) as conn, conn:
             cur = conn.cursor()
             cur.execute("DELETE FROM Expenses WHERE eid = ?", (eid,))
 
@@ -348,7 +359,7 @@ class FinanceDatabase:
     def update_expense(self, eid, cid, amount, date, description):
 
         # Update selected expense record.
-        with self.get_connection() as conn:
+        with closing(self.get_connection()) as conn, conn:
             cur = conn.cursor()
             cur.execute(""" UPDATE Expenses SET cid         = ?, amount      = ?, date        = ?, description = ? WHERE eid = ? """, (cid, amount, date, description, eid))
 
@@ -359,7 +370,7 @@ class FinanceDatabase:
     def get_total_income(self, uid):
 
         # Calculate total income of the current user.
-        with self.get_connection() as conn:
+        with closing(self.get_connection()) as conn, conn:
             cur = conn.cursor()
             cur.execute("SELECT SUM(amount) FROM Income WHERE uid = ?", (uid,))
             result = cur.fetchone()
@@ -369,7 +380,7 @@ class FinanceDatabase:
     def get_total_expenses(self, uid):
 
         # Calculate total expenses of the current user.
-        with self.get_connection() as conn:
+        with closing(self.get_connection()) as conn, conn:
             cur = conn.cursor()
             cur.execute("SELECT SUM(amount) FROM Expenses WHERE uid = ?", (uid,))
             result = cur.fetchone()
@@ -389,7 +400,7 @@ class FinanceDatabase:
 
         # Used for pie chart.
         # Returns total expense amount grouped by category.
-        with self.get_connection() as conn:
+        with closing(self.get_connection()) as conn, conn:
             cur = conn.cursor()
             cur.execute(""" SELECT c.name, SUM(e.amount) FROM Expenses e LEFT JOIN Categories c ON e.cid = c.cid WHERE e.uid = ? GROUP BY c.name """, (uid,))
 
@@ -400,7 +411,7 @@ class FinanceDatabase:
 
         # Used for bar chart.
         # Returns monthly income and expense data.
-        with self.get_connection() as conn:
+        with closing(self.get_connection()) as conn, conn:
             cur = conn.cursor()
 
             # substr(date, 1, 7)
@@ -423,14 +434,14 @@ class FinanceDatabase:
            # USERS WINDOW OPERATIONS
 
     def get_all_users(self):
-        with self.get_connection() as conn:
+        with closing(self.get_connection()) as conn, conn:
             cur = conn.cursor()
             cur.execute("SELECT uid, username FROM Users ORDER BY username ASC")
             return cur.fetchall()
 
 
     def delete_user(self, uid):
-        with self.get_connection() as conn:
+        with closing(self.get_connection()) as conn, conn:
             cur = conn.cursor()
 
             # önce usera ait kayıtları siler:
